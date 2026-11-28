@@ -57,6 +57,16 @@ We push updates regularly. All updates are included with your purchase - no extr
 * Fixed the inventory UI not aligning correctly with long stash names.
 * Attempted fix for the inventory getting stuck on busy.
 
+### Images
+
+![](https://r2.fivemanage.com/ND1ABtrhOCiEbMgp1LFCW/updates/v2.13/update_v2.13.0_04.webp)
+
+![](https://r2.fivemanage.com/ND1ABtrhOCiEbMgp1LFCW/updates/v2.13/update_v2.13.0_03.webp)
+
+![](https://r2.fivemanage.com/ND1ABtrhOCiEbMgp1LFCW/updates/v2.13/update_v2.13.0_02.webp)
+
+![](https://r2.fivemanage.com/ND1ABtrhOCiEbMgp1LFCW/updates/v2.13/update_v2.13.0_01.webp)
+
 ### Modified Files
 
 ```diff
