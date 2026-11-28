@@ -67,7 +67,7 @@ No more editing config files to move a shop or add a garage. Added a new hospita
 ## What's Included
 
 * **Crime** - crime tablet, organizations, boosting, drugs, drug selling, hustling, chop shop, vault, sea, barge, forest and transport hunts, house robbery, high speed drops and more
-* **Civilian jobs** - taxi, repo, transit, electrician, cleaning, go postal and fishing, with levels, crews, achievements and rankings
+* **Civilian jobs** - taxi, repo, transit, electrician, cleaning, go postal, fishing and mining, with levels, crews, achievements and rankings
 * **Emergency services** - police, EMS, MDT with dispatch, evidence, prison and police radar
 * **City life** - phone, banking with taxes, properties and apartments, furnishing, dealerships, garages with tow, mechanic and Benny's, city hall, shops, restaurants and casino
 * **Player progression** - perks, buffs, gym, daily rewards, crafting and reward crates

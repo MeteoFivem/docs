@@ -63,6 +63,7 @@ Make sure to check these pages first:
 * [Meteo Cleaning Job](meteo-cleaningjob/) - group spot cleaning with broom sweeping minigame, challenge timers, night bonus and 5 levels
 * [Meteo Go Postal Job](meteo-gopostaljob/) - group package delivery with van loading, multi-drop routes, challenge timers, night bonus and 5 levels
 * [Meteo Fishing Job](meteo-fishingjob/) - fish anywhere there is open water, with a reel tension minigame, rod condition, bait freshness, 4 rarity tiers and level sell bonuses
+* [Meteo Mining Job](meteo-miningjob/) - drill shared rocks with a drill minigame, 4 ore types, drill heat and wear, 5 levels and a smelter that turns ore into bars
 * [Meteo Restaurants](meteo-restaurants/) - restaurant management with an in-game step-by-step creator, multi-step cooking, orders, employees, applications and banking
 * [Meteo MDT](meteo-mdt/) - records terminal for police, EMS, judges, lawyers and the mayor, with built-in dispatch, prison board, forensics lab, licenses, court docket and taxes
 * [Meteo Report Menu](meteo-reports/) - player reports, bug reports and questions with a staff dashboard, report chat and report history

@@ -35,9 +35,14 @@ Try it yourself for free on our showcase server. [See here to get access](../../
 
 There are crafting bench locations outside too:
 
-* `/tp 814.3134, -2431.6831, 20.9912` - general bench
-* `/tp 1000.5610, -2182.7073, 29.5516` - weapon attachments bench
-* `/tp 992.6163, -2191.4932, 30.5516` - weapons bench
+* `/tp 574.38, -3127.78, 19.62` - 3D printer (lockpicks, splints, USBs, electronic kits and more)
+* `/tp 570.59, -3116.44, 18.72` - weapon attachments bench
+* `/tp 992.6163, -2191.4932, 30.5516` - weapon fabricator (weapons and ammo)
+* `/tp 2957.12, 2753.15, 43.71` - smelter at the Davis Quartz mine, turns ore from the [mining job](../meteo-miningjob/) into iron, copper, steel and gold bars
+
+{% hint style="info" %}
+The 3D printer, weapon attachments bench and weapon fabricator can also be bought for your property. The smelter is outside only.
+{% endhint %}
 
 ### Inside Property
 
@@ -73,7 +78,7 @@ When it is done open **Storage** and take your crafted items. The storage is tak
 
 ### Crafting Levels
 
-* Recipes are spread across 3 bench types with a level system (level 1 to 10)
+* Recipes are spread across 4 benches with a level system (level 1 to 10)
 * Each craft gives crafting XP and higher levels unlock better recipes
 * Recipes range from basic items like bandages (level 1) to weapons and drug tables (higher levels)
 * Crafting also gives XP on the **Crafting** line in [meteo-perks](../meteo-perks/), which unlocks faster crafting, a chance to save materials, a chance for double output and more

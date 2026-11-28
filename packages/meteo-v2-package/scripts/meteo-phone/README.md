@@ -113,7 +113,7 @@ The job tablet was removed. Civilian jobs now clock in and clock out through the
 * Get your work vehicle from the job, sit in it and clock in from the Labor app. Clock out from the app when you are done, and take dispatch offers as they come in
 * Each job keeps its own level, perks and leaderboard, and every paid task keeps a receipt
 * Doing a job with friends? Create a crew in the **Groups** app - the crew leader clocks the crew in
-* Jobs connected to the Labor app: cleaning, electrician, fishing, GoPostal, repo, taxi and transit
+* Jobs connected to the Labor app: cleaning, electrician, fishing, GoPostal, mining, repo, taxi and transit
 
 ### Things to Check
 

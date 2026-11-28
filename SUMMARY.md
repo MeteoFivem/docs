@@ -151,6 +151,7 @@
     * [Meteo Cleaning Job](packages/meteo-v2-package/scripts/meteo-cleaningjob/README.md)
     * [Meteo Go Postal Job](packages/meteo-v2-package/scripts/meteo-gopostaljob/README.md)
     * [Meteo Fishing Job](packages/meteo-v2-package/scripts/meteo-fishingjob/README.md)
+    * [Meteo Mining Job](packages/meteo-v2-package/scripts/meteo-miningjob/README.md)
     * [Meteo Restaurants](packages/meteo-v2-package/scripts/meteo-restaurants/README.md)
       * [Exports](packages/meteo-v2-package/scripts/meteo-restaurants/exports.md)
     * [Meteo MDT](packages/meteo-v2-package/scripts/meteo-mdt/README.md)

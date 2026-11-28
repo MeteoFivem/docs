@@ -226,6 +226,7 @@ Character customization script - ped models, tattoos, clothing, outfits, and job
 | ------- | ------------ | ---------- | --------- |
 | `reloadskin` | reload your appearance from the database | user | - |
 | `clearprops` | remove stuck props/accessories from your ped | user | - |
+| `hidehair` | hide or show your hair under hats and masks | user | - |
 | `removehat` | take off your hat or helmet | user | - |
 | `removeglasses` | take off your glasses | user | - |
 | `removemask` | take off your mask | user | - |

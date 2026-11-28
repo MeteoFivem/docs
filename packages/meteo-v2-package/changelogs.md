@@ -30,6 +30,181 @@ We push updates regularly. All updates are included with your purchase - no extr
 
 ***
 
+## 2.13.0
+
+### Changes
+
+* Added a new ATM robbery.
+* Added a new advanced mining job with custom props.
+* Added a smelter for crafting with mining materials.
+* Added a new 3D printer for crafting.
+* Reworked the chop shop to be more interactive, with an advanced minigame.
+* Added the /hidehair command.
+* Added locked clothing. Clothing can now be locked to jobs and orgs.
+* Added personal lockers to the mechanic job.
+* Added plate style changes to Benny's.
+* Added an admin action to set a player's stress.
+* Added a checker that warns you about wrong cfg setups.
+* Rebalanced fishing job payouts.
+* Rebalanced crafting items.
+* Improved the crafting UI.
+* Made a few improvements to the in-game creator.
+* Minor performance improvements to meteo-medicaljob, meteo-policejob and meteo-jail.
+* Small UI adjustment to meteo-dialogue.
+* Fixed the Grindr app not seeing cash you picked up after opening it.
+* Fixed medical job healing issues.
+* Fixed issues with player spectating.
+* Fixed the inventory UI not aligning correctly with long stash names.
+* Attempted fix for the inventory getting stuck on busy.
+
+### Modified Files
+
+```diff
+~ resources/[meteostudios]/meteo-appearance/*
+
++ resources/[meteostudios]/meteo-atmrobbery/*
+
+~ resources/[meteostudios]/meteo-atmskimming/server/sv_creator.lua
+
+~ resources/[meteostudios]/meteo-banking/server/sv_creator.lua
+
+~ resources/[meteostudios]/meteo-bargehunt/server/sv_creator.lua
+
+~ resources/[meteostudios]/meteo-bennys/*
+
+~ resources/[meteostudios]/meteo-bossmenu/server/sv_creator.lua
+
+~ resources/[meteostudios]/meteo-buffs/server/sv_creator.lua
+~ resources/[meteostudios]/meteo-buffs/shared/config.lua
+
+~ resources/[meteostudios]/meteo-casino/server/sv_creator.lua
+
+~ resources/[meteostudios]/meteo-chopshop/*
+
+~ resources/[meteostudios]/meteo-cityhall/server/sv_creator.lua
+
+~ resources/[meteostudios]/meteo-cleaningjob/server/sv_creator.lua
+
+~ resources/[meteostudios]/meteo-craftingtables/*
+
+~ resources/[meteostudios]/meteo-crimetablet/locales/*
+~ resources/[meteostudios]/meteo-crimetablet/server/sv_creator.lua
+
+~ resources/[meteostudios]/meteo-dailyrewards/locales/*
+~ resources/[meteostudios]/meteo-dailyrewards/server/sv_creator.lua
+~ resources/[meteostudios]/meteo-dailyrewards/shared/config.lua
+
+~ resources/[meteostudios]/meteo-dialogue/web/*
+
+~ resources/[meteostudios]/meteo-drugs/server/sv_creator.lua
+
+~ resources/[meteostudios]/meteo-drugselling/server/sv_creator.lua
+
+~ resources/[meteostudios]/meteo-electricianjob/server/sv_creator.lua
+
+~ resources/[meteostudios]/meteo-evidence/server/sv_creator.lua
+
+~ resources/[meteostudios]/meteo-fishingjob/shared/defaults.lua
+
+~ resources/[meteostudios]/meteo-foresthunt/server/sv_creator.lua
+
+~ resources/[meteostudios]/meteo-fuel/server/sv_creator.lua
+
+~ resources/[meteostudios]/meteo-furnishing/client/cl_gizmo.lua
+~ resources/[meteostudios]/meteo-furnishing/client/cl_targets.lua
+~ resources/[meteostudios]/meteo-furnishing/server/sv_creator.lua
+~ resources/[meteostudios]/meteo-furnishing/web/*
+
+~ resources/[meteostudios]/meteo-garages/server/sv_creator.lua
+
+~ resources/[meteostudios]/meteo-gopostaljob/server/sv_creator.lua
+
+~ resources/[meteostudios]/meteo-graveyarddig/server/sv_creator.lua
+
+~ resources/[meteostudios]/meteo-gym/server/sv_creator.lua
+
+~ resources/[meteostudios]/meteo-houserobbery/server/sv_creator.lua
+
+~ resources/[meteostudios]/meteo-hsd/server/sv_creator.lua
+
+~ resources/[meteostudios]/meteo-hud/*
+
+~ resources/[meteostudios]/meteo-hussling/server/sv_creator.lua
+~ resources/[meteostudios]/meteo-hussling/server/sv_main.lua
+
+~ resources/[meteostudios]/meteo-inventory/client.lua
+~ resources/[meteostudios]/meteo-inventory/data/items.lua
+~ resources/[meteostudios]/meteo-inventory/web/*
+
+~ resources/[meteostudios]/meteo-jail/modules/creator/server.lua
+~ resources/[meteostudios]/meteo-jail/modules/sentence/server.lua
+
+~ resources/[meteostudios]/meteo-jobgarage/server/sv_creator.lua
+
+~ resources/[meteostudios]/meteo-loadingscreen/web/*
+
+~ resources/[meteostudios]/meteo-manage/*
+
+~ resources/[meteostudios]/meteo-mdt/server/sv_creator.lua
+
+~ resources/[meteostudios]/meteo-mechanicjob/*
+
+~ resources/[meteostudios]/meteo-medicaljob/*
+
++ resources/[meteostudios]/meteo-miningjob/*
+
+~ resources/[meteostudios]/meteo-misc/client/meditate.lua
+~ resources/[meteostudios]/meteo-misc/locales/*
+~ resources/[meteostudios]/meteo-misc/server/sv_creator.lua
+
+~ resources/[meteostudios]/meteo-multichar/dui/script.js
+~ resources/[meteostudios]/meteo-multichar/server/sv_creator.lua
+~ resources/[meteostudios]/meteo-multichar/server/sv_spawn.lua
+
+~ resources/[meteostudios]/meteo-pawnshop/server/sv_creator.lua
+
+~ resources/[meteostudios]/meteo-phone/client/cl_main.lua
+~ resources/[meteostudios]/meteo-phone/modules/bridge/client.lua
+~ resources/[meteostudios]/meteo-phone/modules/shop/server.lua
+
+~ resources/[meteostudios]/meteo-policejob/client/cl_main.lua
+~ resources/[meteostudios]/meteo-policejob/server/sv_creator.lua
+~ resources/[meteostudios]/meteo-policejob/server/sv_main.lua
+
+~ resources/[meteostudios]/meteo-racing/server/sv_creator.lua
+
+~ resources/[meteostudios]/meteo-repojob/server/sv_creator.lua
+
+~ resources/[meteostudios]/meteo-rewards/server/sv_creator.lua
+
+~ resources/[meteostudios]/meteo-seahunt/server/sv_creator.lua
+
+~ resources/[meteostudios]/meteo-shops/server/sv_creator.lua
+
+~ resources/[meteostudios]/meteo-taxijob/server/sv_creator.lua
+
+~ resources/[meteostudios]/meteo-transitjob/server/sv_creator.lua
+
+~ resources/[meteostudios]/meteo-transporthunt/server/sv_creator.lua
+
+~ resources/[meteostudios]/meteo-vaultjob/server/sv_creator.lua
+
+~ resources/[meteostudios]/meteo-vehiclerental/server/sv_creator.lua
+
+~ resources/[meteostudios]/meteo-weaponrepair/server/sv_creator.lua
+
+~ resources/[meteostudios]/msv2-versioncheck/client.lua
++ resources/[meteostudios]/msv2-versioncheck/convars.lua
+~ resources/[meteostudios]/msv2-versioncheck/fxmanifest.lua
+~ resources/[meteostudios]/msv2-versioncheck/server.lua
+
+~ resources/[ox]/oxmysql/*
+
+~ resources/[qb]/meteo-radialmenu/client/main.lua
+```
+
+***
+
 ## 2.12.0
 
 {% hint style="warning" %}

@@ -80,6 +80,7 @@ Lets check job outfits. lets try police job. if you dont have police job use /se
 
 * `/reloadskin` - reload your appearance if it looks wrong
 * `/clearprops` - clear stuck props and accessories
+* `/hidehair` - hide your hair so it does not poke through hats and masks. use it again to bring your hair back
 
 ***
 
