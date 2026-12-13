@@ -13,6 +13,26 @@ Meteo package installation is the easiest installation you can find. We have opt
 
 ***
 
+## Pick Your Game Version
+
+The package works on both versions of GTA V. Each one has its own recipe and its own manual download, so pick one now and use the same one in every step below.
+
+| | GTA V Legacy | GTA V Enhanced |
+| --- | --- | --- |
+| txAdmin recipe | `recipe.yaml` | `recipe-enhanced.yaml` |
+| Manual download | `meteo-v2-package-legacy.zip` | `meteo-v2-package-enhanced.zip` |
+| Prompt Studio maps | Supported | Not supported yet |
+
+{% hint style="warning" %}
+**Want to use the Prompt Studio maps?** Pick **Legacy**. The Prompt Studio maps don't support Enhanced yet.
+{% endhint %}
+
+{% hint style="info" %}
+If you don't need the Prompt Studio maps, both versions get the same package. Pick the game version your server runs on.
+{% endhint %}
+
+***
+
 ## Setting Up
 
 {% stepper %}
@@ -31,29 +51,16 @@ Set up <a href="https://mariadb.org/download" target="_blank">MariaDB</a> and <a
 {% step %}
 **FiveM artifacts**
 
-Download the FiveM artifacts from <a href="https://docs.fivem.net/docs/server-download/" target="_blank">here</a>
-{% endstep %}
-{% endstepper %}
+Download the FiveM artifacts for the game version you picked. They are different for Legacy and Enhanced
 
-***
-
-## Pick Your Game Version
-
-The package works on both versions of GTA V. Each one has its own recipe and its own manual download, so pick one now and use the same one in every step below.
-
-| | GTA V Legacy | GTA V Enhanced |
-| --- | --- | --- |
-| txAdmin recipe | `recipe.yaml` | `recipe-enhanced.yaml` |
-| Manual download | `meteo-v2-package-legacy.zip` | `meteo-v2-package-enhanced.zip` |
-| Prompt Studio maps | Supported | Not supported yet |
-
-{% hint style="warning" %}
-**Want to use the Prompt Studio maps?** Pick **Legacy**. The Prompt Studio maps don't support Enhanced yet.
-{% endhint %}
+* **GTA V Legacy:** <a href="https://docs.fivem.net/docs/server-download/?platform=legacy&os=windows&branch=latest" target="_blank">Legacy artifacts</a>
+* **GTA V Enhanced:** <a href="https://docs.fivem.net/docs/server-download/?platform=enhanced&os=windows" target="_blank">Enhanced artifacts</a>
 
 {% hint style="info" %}
-If you don't need the Prompt Studio maps, both versions get the same package. Pick the game version your server runs on.
+Enhanced servers also need the <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe" target="_blank">Microsoft Visual C++ Redistributable</a> installed
 {% endhint %}
+{% endstep %}
+{% endstepper %}
 
 ***
 
@@ -231,7 +238,12 @@ You must run `meteov2.sql` first. It creates the `meteov2` database and the tabl
 {% step %}
 **FiveM Data**
 
-Download the FiveM artifacts from <a href="https://docs.fivem.net/docs/server-download/" target="_blank">here</a> if you haven't already. Inside your folder create a folder called `fivem-data` and put the artifacts there. This keeps the artifacts organized and easy to update when there is a FiveM artifact update
+Download the FiveM artifacts for the game version you picked if you haven't already
+
+* **GTA V Legacy:** <a href="https://docs.fivem.net/docs/server-download/?platform=legacy&os=windows&branch=latest" target="_blank">Legacy artifacts</a>
+* **GTA V Enhanced:** <a href="https://docs.fivem.net/docs/server-download/?platform=enhanced&os=windows" target="_blank">Enhanced artifacts</a>
+
+Inside your folder create a folder called `fivem-data` and put the artifacts there. This keeps the artifacts organized and easy to update when there is a FiveM artifact update
 {% endstep %}
 
 {% step %}

@@ -43,28 +43,62 @@ Only change these specific lines in `server.cfg` - everything else should stay a
 
 ```
 sv_licenseKey "YOUR_LICENSE_KEY"
+endpoint_add_tcp "0.0.0.0:30120"
+endpoint_add_udp "0.0.0.0:30120"
 sv_maxclients 8
-sets tags "your, server, tags"
-sv_hostname "Your Server Name"
-sets sv_projectName "Your Server Name"
-sets sv_projectDesc "Your server description here"
-sets locale "en-US"
+set steam_webApiKey "none"
 set mysql_connection_string "mysql://root@localhost/meteov2?charset=utf8mb4"
+set sv_listingIPOverride "0.0.0.0"
 ```
 
 | Setting | Description |
 | ------- | ----------- |
-| `sv_licenseKey` | Your server license key from <a href="https://portal.cfx.re/" target="_blank">portal.cfx.re</a> - required to run the server |
+| `sv_licenseKey` | Your server license key from <a href="https://portal.cfx.re/servers/registration-keys" target="_blank">portal.cfx.re</a> - required to run the server |
+| `endpoint_add_tcp` / `endpoint_add_udp` | The IP and port your server listens on. Keep `0.0.0.0:30120` unless you run more than one server on the same machine |
 | `sv_maxclients` | Max player slots. Keep at `8` to stream custom clothing for free. If you need more than 8 slots, you need **Argentum** or higher subscription from <a href="https://portal.cfx.re/subscriptions" target="_blank">portal.cfx.re/subscriptions</a> |
-| `sets tags` | Tags shown on the FiveM server list - helps players find your server |
-| `sv_hostname` | Server name shown in the server browser |
-| `sets sv_projectName` | Project name shown on the FiveM server list |
-| `sets sv_projectDesc` | Short description shown on the FiveM server list |
-| `sets locale` | Sets the country flag shown on the FiveM server list (e.g. `en-US`, `de-DE`, `fr-FR`, `tr-TR`) |
-| `mysql_connection_string` | Database connection string. If you are on a **Windows VPS**, no need to change this - follow the installation guide instead. |
+| `steam_webApiKey` | Your Steam Web API key, only needed if you want Steam identifiers. Leave it as `none` if you don't |
+| `mysql_connection_string` | Database connection string. If you are on a **Windows VPS**, no need to change this - follow the installation guide instead |
+| `sv_listingIPOverride` | Your server IP with the port (e.g. `123.45.67.89:30120`), used for the server list |
 
 {% hint style="warning" %}
-Do not modify anything below the `## DO NOT MODIFY BELOW` comment in `server.cfg`. Only change the settings listed above.
+Do not modify anything below the `(DO NOT MODIFY BELOW)` comment in `server.cfg`. Only change the settings listed above.
+{% endhint %}
+
+### Server Listing Moved to the Cfx Portal
+
+Your server name, description, tags, flag, banners and icon are no longer set in `server.cfg`. Cfx moved them to the Cfx portal, and these lines are ignored if you put them in `server.cfg`:
+
+* `sv_hostname`, `sv_projectName`, `sv_projectDesc`
+* `sets tags`, `sets locale`
+* `banner_connecting`, `banner_detail`, `load_server_icon`
+
+{% stepper %}
+{% step %}
+**Open the Cfx portal**
+
+Go to <a href="https://portal.cfx.re/servers" target="_blank">portal.cfx.re/servers</a> and sign in with the Cfx account your license key belongs to
+{% endstep %}
+
+{% step %}
+**Edit your server listing**
+
+Pick your server and set its name, description, tags, language, banners and icon there. The changes show on the FiveM server list
+{% endstep %}
+{% endstepper %}
+
+### Legacy and Enhanced
+
+The package ships a different `server.cfg` for GTA V Legacy and GTA V Enhanced. The settings above are the same in both. The differences are already set for you, so you don't need to change them:
+
+| Line | GTA V Legacy | GTA V Enhanced |
+| ---- | ------------ | -------------- |
+| `sv_enforceGameBuild` | Set to `3751` | Not used |
+| `stop chat` | Not needed | Stops Enhanced's built-in chat so Meteo Chat is used |
+| `sv_resourceFileDownloadTimeout` | Not needed | Gives players on a slow connection more time to download the assets |
+| `increase_pool_size` | Not needed | Raises a game limit for the package maps and props |
+
+{% hint style="info" %}
+If you installed for the wrong game version, don't copy lines between the two files. Download the right recipe or zip again from the [Installation Guide](installation-guide.md)
 {% endhint %}
 
 ***
