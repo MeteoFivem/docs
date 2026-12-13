@@ -34,7 +34,7 @@ We push updates regularly. All updates are included with your purchase - no extr
 
 ### Changes
 
-* FiveM Enhanced is still not supported. Due to issues with CFX's escrow system, the scripts will not work on FiveM Enhanced. Support will be added once CFX resolves these issues.
+* Added support for FiveM Enhanced. It has its own txAdmin recipe and manual download, see the [Installation Guide](installation-guide.md).
 * Added a new tasks app, so players can see what's next when doing various tasks.
 * Added notifications to house robberies showing what's left to finish the job.
 * Added a config for rob target options in meteo-policejob.
