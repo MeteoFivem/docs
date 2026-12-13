@@ -86,21 +86,6 @@ Pick your server and set its name, description, tags, language, banners and icon
 {% endstep %}
 {% endstepper %}
 
-### Legacy and Enhanced
-
-The package ships a different `server.cfg` for GTA V Legacy and GTA V Enhanced. The settings above are the same in both. The differences are already set for you, so you don't need to change them:
-
-| Line | GTA V Legacy | GTA V Enhanced |
-| ---- | ------------ | -------------- |
-| `sv_enforceGameBuild` | Set to `3751` | Not used |
-| `stop chat` | Not needed | Stops Enhanced's built-in chat so Meteo Chat is used |
-| `sv_resourceFileDownloadTimeout` | Not needed | Gives players on a slow connection more time to download the assets |
-| `increase_pool_size` | Not needed | Raises a game limit for the package maps and props |
-
-{% hint style="info" %}
-If you installed for the wrong game version, don't copy lines between the two files. Download the right recipe or zip again from the [Installation Guide](installation-guide.md)
-{% endhint %}
-
 ***
 
 ## permissions.cfg
