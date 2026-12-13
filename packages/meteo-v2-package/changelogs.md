@@ -30,6 +30,93 @@ We push updates regularly. All updates are included with your purchase - no extr
 
 ***
 
+## 2.14.0
+
+### Changes
+
+* FiveM Enhanced is still not supported. Due to issues with CFX's escrow system, the scripts will not work on FiveM Enhanced. Support will be added once CFX resolves these issues.
+* Added a new tasks app, so players can see what's next when doing various tasks.
+* Added notifications to house robberies showing what's left to finish the job.
+* Added a config for rob target options in meteo-policejob.
+* Improved the appearance UI.
+* Improved dealership showroom vehicle spawning.
+* Improved spike strips.
+* Fixed weather sync inside shells.
+* Fixed house robbery props not spawning correctly.
+* Fixed an issue with the inventory shop.
+* Attempted fix for an issue with image capture.
+
+### Images
+
+![](https://r2.fivemanage.com/ND1ABtrhOCiEbMgp1LFCW/updates/v2.14/update_v2.14.0_01.webp)
+
+### Modified Files
+
+```diff
+~ resources/[meteostudios]/meteo-appearance/client/cl_nui.lua
+~ resources/[meteostudios]/meteo-appearance/web/*
+
+~ resources/[meteostudios]/meteo-dealerships/client/cl_showroom.lua
+
+~ resources/[meteostudios]/meteo-houserobbery/*
+
+~ resources/[meteostudios]/meteo-inventory/*
+
+~ resources/[meteostudios]/meteo-manage/client/cl_creator.lua
+
+~ resources/[meteostudios]/meteo-phone/*
+
+~ resources/[meteostudios]/meteo-policejob/*
+
+~ resources/[meteostudios]/meteo-properties/modules/bridge/client.lua
+~ resources/[meteostudios]/meteo-properties/modules/creator/client.lua
+~ resources/[meteostudios]/meteo-properties/modules/interior/client.lua
+
+~ resources/[meteostudios]/meteo-remotespikes/client/cl_main.lua
+~ resources/[meteostudios]/meteo-remotespikes/locales/*
+~ resources/[meteostudios]/meteo-remotespikes/server/sv_main.lua
+~ resources/[meteostudios]/meteo-remotespikes/shared/config.lua
+
+~ resources/[meteostudios]/meteo-shops/locales/*
+~ resources/[meteostudios]/meteo-shops/server/sv_main.lua
+
+~ resources/[standalone]/meteo-imagestudio/*
+
+~ resources/[standalone]/weathersync/client/time.lua
+~ resources/[standalone]/weathersync/client/weather.lua
+```
+
+### Database Changes
+
+Run this on your existing database. A new install already has it.
+
+{% hint style="warning" %}
+This resets the default house robbery rooms Vinewood 01, Vinewood 04 and Vinewood 05 to the 2.14.0 ones. If you changed one of these rooms in the creator, redo your change after running it.
+{% endhint %}
+
+<details>
+
+<summary>Database changes</summary>
+
+```sql
+-- meteo-houserobbery: rooms with guards and props on the floor
+INSERT INTO `meteo_creator_records` (`resource`, `record_id`, `data`, `enabled`, `sort`, `changed_by`) VALUES
+('meteo_houserobbery', 'vinewood_01', '{"label":"Vinewood 01","doors":[{"coords":{"x":531.91,"y":222.05,"z":105.17},"model":1067970260}],"props":[{"model":"p_lestersbed_s","label":"Worn Wooden Bed (Blanket)","decoration":true,"door":1,"coords":{"x":535.91,"y":219.09,"z":104.38},"rotation":{"x":0.0,"y":0.0,"z":162.05}},{"model":"prop_fbi3_coffee_table","label":"Modern Coffee Table (White Frame)","decoration":true,"door":1,"coords":{"x":534.12,"y":218.53,"z":103.81},"rotation":{"x":0.0,"y":0.0,"z":161.42}},{"model":"prop_printer_01","label":"Printer","decoration":false,"door":1,"coords":{"x":533.93,"y":218.54,"z":104.24},"rotation":{"x":0.0,"y":0.0,"z":147.81},"item":"meteo_hr_printer"},{"model":"prop_tv_cabinet_04","label":"TV Cabinet (Bookshelf Style)","decoration":true,"door":1,"coords":{"x":533.95,"y":222.45,"z":103.74},"rotation":{"x":0.0,"y":0.0,"z":-20.3}},{"model":"prop_tv_flat_03","label":"Flat TV","decoration":false,"door":1,"coords":{"x":534.02,"y":222.5,"z":104.47},"rotation":{"x":0.0,"y":0.0,"z":-20.91},"item":"meteo_hr_tv"},{"model":"prop_mp3_dock","label":"MP3 Dock","decoration":false,"door":1,"coords":{"x":533.56,"y":222.51,"z":104.46},"rotation":{"x":0.0,"y":0.0,"z":-20.9},"item":"meteo_hr_mp3dock"},{"model":"prop_vcr_01","label":"VCR","decoration":false,"door":1,"coords":{"x":534.94,"y":222.14,"z":103.81},"rotation":{"x":0.0,"y":0.0,"z":-20.28},"item":"meteo_hr_vcr"},{"model":"prop_table_04","label":"Dining Bench (Dark Frame)","decoration":true,"door":1,"coords":{"x":537.65,"y":217.37,"z":104.14},"rotation":{"x":0.0,"y":0.0,"z":160.03}},{"model":"prop_micro_02","label":"Microwave","decoration":false,"door":1,"coords":{"x":538.18,"y":217.3,"z":104.69},"rotation":{"x":0.0,"y":0.0,"z":-177.02},"item":"meteo_hr_microwave"},{"model":"prop_toaster_02","label":"Toaster","decoration":false,"door":1,"coords":{"x":537.77,"y":217.39,"z":104.54},"rotation":{"x":0.0,"y":0.0,"z":77.56},"item":"meteo_hr_toaster"},{"model":"prop_kettle_01","label":"Kettle","decoration":false,"door":1,"coords":{"x":537.28,"y":217.75,"z":104.6},"rotation":{"x":0.0,"y":0.0,"z":155.37},"item":"meteo_hr_kettle"},{"model":"prop_coffee_mac_02","label":"Coffee Machine","decoration":false,"door":1,"coords":{"x":536.92,"y":217.71,"z":104.78},"rotation":{"x":0.0,"y":0.0,"z":159.47},"item":"meteo_hr_coffeemac"},{"model":"prop_watercooler","label":"Water Cooler (Plastic Jug)","decoration":true,"door":1,"coords":{"x":539.59,"y":220.63,"z":103.74},"rotation":{"x":0.0,"y":0.0,"z":-109.4}},{"model":"v_ind_rc_lowtable","label":"Wooden Coffee Table (Low)","decoration":true,"door":1,"coords":{"x":531.84,"y":219.54,"z":103.74},"rotation":{"x":0.0,"y":0.0,"z":71.61}},{"model":"prop_chair_01b","label":"Plastic Chair (Worn Red)","decoration":true,"door":1,"coords":{"x":532.75,"y":219.22,"z":103.74},"rotation":{"x":0.0,"y":0.0,"z":-107.45}}],"zones":[{"label":"Storage","door":1,"radius":0.4,"coords":{"x":533.96,"y":222.19,"z":104.09}}],"peds":[]}', 1, 1, 'install'),
+('meteo_houserobbery', 'vinewood_04', '{"label":"Vinewood 04","doors":[{"coords":{"x":496.25,"y":238.05,"z":105.17},"model":1067970260}],"props":[{"model":"ex_prop_exec_bed_01","label":"Executive Bed (Beige Upholstery)","decoration":true,"door":1,"coords":{"x":499.04,"y":242.34,"z":103.74},"rotation":{"x":0.0,"y":0.0,"z":-19.96}},{"model":"h4_mp_h_yacht_strip_chair_01","label":"Yacht Lounge Chair (White)","decoration":true,"door":1,"coords":{"x":498.78,"y":238.12,"z":103.67},"rotation":{"x":0.0,"y":0.0,"z":-110.59}},{"model":"v_ind_rc_lowtable","label":"Wooden Coffee Table (Low)","decoration":true,"door":1,"coords":{"x":495.94,"y":240.27,"z":103.74},"rotation":{"x":0.0,"y":0.0,"z":-108.69}},{"model":"prop_printer_01","label":"Printer","decoration":false,"door":1,"coords":{"x":495.79,"y":240.22,"z":104.15},"rotation":{"x":0.0,"y":0.0,"z":68.7},"item":"meteo_hr_printer"},{"model":"prop_toilet_01","label":"Toilet (Standard)","decoration":true,"door":1,"coords":{"x":500.86,"y":243.16,"z":103.74},"rotation":{"x":0.0,"y":0.0,"z":159.36}},{"model":"prop_w_fountain_01","label":"Public Sink (Stainless, Wide)","decoration":true,"door":1,"coords":{"x":499.74,"y":243.24,"z":104.35},"rotation":{"x":0.0,"y":0.0,"z":160.3}},{"model":"prop_toilet_brush_01","label":"Toilet Brush (Holder)","decoration":true,"door":1,"coords":{"x":501.6,"y":244.53,"z":103.72},"rotation":{"x":0.0,"y":0.0,"z":162.17}},{"model":"prop_fan_01","label":"Oscillating Fan (Floor)","decoration":true,"door":1,"coords":{"x":499.41,"y":240.03,"z":103.73},"rotation":{"x":0.0,"y":0.0,"z":152.92}},{"model":"v_res_fridgemodsml","label":"Fridge (Double Door, Water Dispenser)","decoration":true,"door":1,"coords":{"x":497.78,"y":245.63,"z":103.74},"rotation":{"x":0.0,"y":0.0,"z":-18.5}},{"model":"prop_kettle_01","label":"Kettle","decoration":false,"door":1,"coords":{"x":496.27,"y":240.46,"z":104.21},"rotation":{"x":0.0,"y":0.0,"z":61.13},"item":"meteo_hr_kettle"},{"model":"prop_toaster_02","label":"Toaster","decoration":false,"door":1,"coords":{"x":495.92,"y":240.55,"z":104.15},"rotation":{"x":0.0,"y":0.0,"z":-46.38},"item":"meteo_hr_toaster"},{"model":"prop_vcr_01","label":"VCR","decoration":false,"door":1,"coords":{"x":500.05,"y":240.87,"z":103.81},"rotation":{"x":0.0,"y":0.0,"z":-112.13},"item":"meteo_hr_vcr"}],"zones":[],"peds":[{"door":1,"coords":{"x":498.85,"y":244.52,"z":104.44,"w":93.94}}]}', 1, 4, 'install'),
+('meteo_houserobbery', 'vinewood_05', '{"label":"Vinewood 05","doors":[{"coords":{"x":508.82,"y":192.76,"z":108.74},"model":1067970260}],"props":[{"model":"apa_mp_h_bed_wide_05","label":"Wide Bed (Red Frame)","decoration":true,"door":1,"coords":{"x":504.69,"y":189.45,"z":107.31},"rotation":{"x":0.0,"y":0.0,"z":70.0}},{"model":"apa_mp_h_str_sideboardl_11","label":"Low Sideboard (Dark Wood)","decoration":true,"door":1,"coords":{"x":509.33,"y":189.87,"z":107.31},"rotation":{"x":0.0,"y":0.0,"z":-110.22}},{"model":"prop_tv_flat_03","label":"Flat TV","decoration":false,"door":1,"coords":{"x":509.4,"y":190.96,"z":108.27},"rotation":{"x":0.0,"y":0.0,"z":-109.6},"item":"meteo_hr_tv"},{"model":"prop_tv_flat_03","label":"Flat TV","decoration":false,"door":1,"coords":{"x":508.71,"y":188.99,"z":108.27},"rotation":{"x":0.0,"y":0.0,"z":-109.6},"item":"meteo_hr_tv"},{"model":"prop_vcr_01","label":"VCR","decoration":false,"door":1,"coords":{"x":509.25,"y":190.17,"z":108.26},"rotation":{"x":0.0,"y":0.0,"z":-110.47},"item":"meteo_hr_vcr"},{"model":"apa_mp_h_stn_chairarm_01","label":"Modern Armchair (Mustard)","decoration":true,"door":1,"coords":{"x":506.37,"y":192.85,"z":107.31},"rotation":{"x":0.0,"y":0.0,"z":69.05}},{"model":"prop_printer_01","label":"Printer","decoration":false,"door":1,"coords":{"x":505.77,"y":192.0,"z":108.12},"rotation":{"x":0.0,"y":0.0,"z":70.87},"item":"meteo_hr_printer"},{"model":"prop_fridge_03","label":"Tall Fridge (Closed)","decoration":true,"door":1,"coords":{"x":507.29,"y":185.1,"z":107.3},"rotation":{"x":0.0,"y":0.0,"z":159.91}},{"model":"prop_watercooler","label":"Water Cooler (Plastic Jug)","decoration":true,"door":1,"coords":{"x":506.41,"y":185.23,"z":107.31},"rotation":{"x":0.0,"y":0.0,"z":159.47}},{"model":"prop_table_06","label":"Modern Dining Table (Metal Legs)","decoration":true,"door":1,"coords":{"x":505.76,"y":191.53,"z":107.72},"rotation":{"x":0.0,"y":0.0,"z":-111.31}},{"model":"prop_yacht_table_03","label":"Yacht Table (Black Wicker)","decoration":true,"door":1,"coords":{"x":504.2,"y":186.94,"z":107.31},"rotation":{"x":0.0,"y":0.0,"z":70.69}},{"model":"prop_toaster_02","label":"Toaster","decoration":false,"door":1,"coords":{"x":504.12,"y":186.93,"z":108.24},"rotation":{"x":0.0,"y":0.0,"z":-37.77},"item":"meteo_hr_toaster"},{"model":"prop_micro_02","label":"Microwave","decoration":false,"door":1,"coords":{"x":503.84,"y":186.36,"z":108.39},"rotation":{"x":0.0,"y":0.0,"z":71.98},"item":"meteo_hr_microwave"},{"model":"prop_kettle_01","label":"Kettle","decoration":false,"door":1,"coords":{"x":503.99,"y":186.75,"z":108.29},"rotation":{"x":0.0,"y":0.0,"z":144.45},"item":"meteo_hr_kettle"},{"model":"prop_coffee_mac_02","label":"Coffee Machine","decoration":false,"door":1,"coords":{"x":504.52,"y":187.65,"z":108.48},"rotation":{"x":0.0,"y":0.0,"z":71.98},"item":"meteo_hr_coffeemac"},{"model":"prop_mp3_dock","label":"MP3 Dock","decoration":false,"door":1,"coords":{"x":508.94,"y":189.6,"z":108.26},"rotation":{"x":0.0,"y":0.0,"z":-112.62},"item":"meteo_hr_mp3dock"},{"model":"prop_bin_10b","label":"Bin (Red)","decoration":true,"door":1,"coords":{"x":505.91,"y":185.44,"z":107.31},"rotation":{"x":0.0,"y":0.0,"z":-20.39}},{"model":"prop_game_clock_01","label":"Wall Clock (White Face)","decoration":true,"door":1,"coords":{"x":509.78,"y":190.62,"z":109.3},"rotation":{"x":0.0,"y":0.0,"z":-108.67}},{"model":"prop_folder_02","label":"Magazine Holder (Black)","decoration":true,"door":1,"coords":{"x":505.41,"y":191.13,"z":107.97},"rotation":{"x":0.0,"y":0.0,"z":-7.93}},{"model":"prop_fib_ashtray_01","label":"FIB Ashtray (Wall-Mounted)","decoration":true,"door":1,"coords":{"x":505.89,"y":191.02,"z":108.14},"rotation":{"x":0.0,"y":0.0,"z":50.82}},{"model":"v_res_paperfolders","label":"Stack of Folders","decoration":true,"door":1,"coords":{"x":505.61,"y":191.35,"z":108.23},"rotation":{"x":0.0,"y":0.0,"z":-23.42}},{"model":"v_res_r_perfume","label":"Perfume Bottle (Green)","decoration":true,"door":1,"coords":{"x":505.77,"y":191.56,"z":108.12},"rotation":{"x":0.0,"y":0.0,"z":49.68}},{"model":"prop_fan_01","label":"Oscillating Fan (Floor)","decoration":true,"door":1,"coords":{"x":509.05,"y":192.15,"z":107.3},"rotation":{"x":0.0,"y":0.0,"z":-53.94}},{"model":"v_res_vacuum","label":"Vacuum Cleaner (Upright)","decoration":true,"door":1,"coords":{"x":508.63,"y":188.05,"z":107.31},"rotation":{"x":0.0,"y":0.0,"z":-115.68}}],"zones":[],"peds":[{"door":1,"coords":{"x":506.61,"y":191.22,"z":108.01,"w":263.39}},{"door":1,"coords":{"x":507.68,"y":187.87,"z":108.01,"w":350.8}}]}', 1, 5, 'install')
+ON DUPLICATE KEY UPDATE `data` = VALUES(`data`);
+```
+
+</details>
+
+### How to Install
+
+Download the server again from the same link you originally received and replace all modified files listed above.
+
+> **Warning:** Please make sure to keep a backup if you are applying this to your main server, and be mindful if you made any custom changes before.
+
+***
+
 ## 2.13.0
 
 ### Changes
